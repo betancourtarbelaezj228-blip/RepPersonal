@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhonatan Alejandro Betancourt - Desarrollador Full Stack & Game Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #06b6d4;
+            --accent-2: #f093fb;
+            --dark: #0a0e27;
+            --dark-light: #1a1f3a;
+            --dark-lighter: #2a2f4a;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #06b6d4 0%, #667eea 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-10%, -10%) rotate(5deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(118, 75, 162, 0.8)); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero .description {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--dark-light);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--dark-light);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            border-radius: 50%;
+        }
+
+        .skill-card:hover::after {
+            width: 500px;
+            height: 500px;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .skill-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--dark-light);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .project-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(102, 126, 234, 0.4);
+            border-color: var(--accent);
+        }
+
+        .project-header {
+            padding: 2rem;
+            background: var(--gradient);
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .project-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Game Section */
+        .game-section {
+            background: var(--dark-light);
+            border-radius: 24px;
+            padding: 3rem;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .game-info {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .game-info h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .game-info p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        #gameCanvas {
+            display: block;
+            margin: 2rem auto;
+            border: 4px solid;
+            border-image: var(--gradient) 1;
+            border-radius: 12px;
+            background: #000;
+            max-width: 100%;
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            background: rgba(102, 126, 234, 0.15);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            background: var(--dark-light);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .contact-item a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 2px solid rgba(102, 126, 234, 0.3);
+            margin-top: 6rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.4s;
+            font-size: 1.8rem;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Mobile Responsive */
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text);
+        }
+
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.4rem;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 39, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                display: none;
+                border-top: 1px solid rgba(102, 126, 234, 0.3);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .about-content {
+                padding: 2rem;
+            }
+
+            .about-content p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero .description {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-gradient"></div>
+        <div id="stars-container"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">SpaceOwl Digital</div>
+            <ul id="navMenu">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#about">Sobre mí</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#game">Minijuego</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Jhonatan Alejandro Betancourt</h1>
+            <p class="subtitle">Desarrollador Full Stack & Game Developer</p>
+            <p class="description">Transformando ideas en experiencias digitales monetizables y de alto impacto</p>
+            <div class="cta-buttons">
+                <a href="#about" class="btn btn-primary">Conocer más</a>
+                <a href="#game" class="btn btn-secondary">Jugar ahora 🎮</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+        <h2>Sobre mí</h2>
+        <p class="section-subtitle">Perfil profesional</p>
+        <div class="about-content">
+            <p>
+                Desarrollador de videojuegos y aplicaciones multiplataforma especializado en experiencias digitales monetizables. Experto en desarrollo de juegos multijugador, aplicaciones móviles con React Native y Unity, con sólidas habilidades en programación full-stack. Cuento con experiencia en ventas digitales y físicas, marketing digital y físico, y comercialización de dispositivos móviles y equipos de PC, complementado con conocimientos en arquitectura de hardware (ensamble y mantenimiento). Mi enfoque combina habilidades técnicas con visión comercial para crear productos rentables, con experiencia en sistemas de gestión empresarial y plataformas con monetización integrada.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="fade-in">
+        <h2>Habilidades & Expertise</h2>
+        <p class="section-subtitle">Tecnologías y competencias especializadas</p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h3>Desarrollo Full-Stack</h3>
+                <p>React Native, Unity, JavaScript, HTML/CSS. Arquitectura escalable, APIs REST, y desarrollo multiplataforma con optimización de rendimiento.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎮</div>
+                <h3>Game Development</h3>
+                <p>Juegos multijugador en tiempo real, sistemas de monetización avanzados, mecánicas adictivas y experiencias cross-platform para máximo alcance.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">📱</div>
+                <h3>Aplicaciones Móviles</h3>
+                <p>Apps nativas y cross-platform para Android e iOS. React Native, optimización, integración de servicios y experiencias fluidas.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">💰</div>
+                <h3>Marketing & Ventas</h3>
+                <p>Estrategias de marketing digital y físico, generación de leads, conversión, SEO, y técnicas de ventas para productos digitales y físicos.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🖥️</div>
+                <h3>Hardware & Dispositivos</h3>
+                <p>Arquitectura de PC, ensamble profesional, diagnóstico, mantenimiento, y comercialización de equipos de cómputo y dispositivos móviles.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">📊</div>
+                <h3>Gestión Empresarial</h3>
+                <p>Sistemas de gestión personalizados, optimización de procesos, soluciones tecnológicas para negocios y automatización operacional.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="fade-in">
+        <h2>Proyectos Destacados</h2>
+        <p class="section-subtitle">Portfolio de desarrollos exitosos</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🎮 Juegos Multijugador</h3>
+                </div>
+                <div class="project-content">
+                    <p>Desarrollo de experiencias multiplayer en tiempo real con sistemas de ranking, competición global, monetización integrada y mecánicas virales que maximizan la retención de usuarios.</p>
+                    <div class="project-tags">
+                        <span class="tag">Multiplayer</span>
+                        <span class="tag">Real-time</span>
+                        <span class="tag">Monetización</span>
+                        <span class="tag">Ranking</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>📱 Apps de Productividad</h3>
+                </div>
+                <div class="project-content">
+                    <p>Aplicaciones móviles de productividad, hábitos y gamificación con sistemas de suscripción, publicidad integrada y experiencias que fomentan el uso diario.</p>
+                    <div class="project-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">Gamificación</span>
+                        <span class="tag">Subscriptions</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🌐 Plataformas Web Virales</h3>
+                </div>
+                <div class="project-content">
+                    <p>Websites interactivos con quizzes de personalidad, calculadoras especializadas y contenido viral optimizado para máximo tráfico y revenue publicitario.</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML/CSS/JS</span>
+                        <span class="tag">SEO</span>
+                        <span class="tag">Ad Revenue</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🏢 Sistemas Empresariales</h3>
+                </div>
+                <div class="project-content">
+                    <p>Soluciones personalizadas de gestión para restaurantes, inventarios, ventas y operaciones comerciales con automatización y reportes en tiempo real.</p>
+                    <div class="project-tags">
+                        <span class="tag">Full-stack</span>
+                        <span class="tag">Database</span>
+                        <span class="tag">Automation</span>
+                        <span class="tag">Reports</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🎯 Proyectos Especiales</h3>
+                </div>
+                <div class="project-content">
+                    <p>Desarrollos únicos y personalizados para ocasiones especiales: páginas de cumpleaños, aniversarios, presentaciones interactivas y experiencias memorables.</p>
+                    <div class="project-tags">
+                        <span class="tag">Custom Design</span>
+                        <span class="tag">Interactive</span>
+                        <span class="tag">Animations</span>
+                        <span class="tag">Personal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>⚙️ Soluciones Hardware</h3>
+                </div>
+                <div class="project-content">
+                    <p>Asesoría técnica especializada, venta de equipos, ensamble custom, diagnóstico, mantenimiento y soporte para computadoras y dispositivos móviles.</p>
+                    <div class="project-tags">
+                        <span class="tag">Hardware</span>
+                        <span class="tag">Ventas</span>
+                        <span class="tag">Soporte</span>
+                        <span class="tag">Custom Build</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section id="game" class="fade-in">
+        <h2>🎮 Cyber Runner - Infinite Runner</h2>
+        <p class="section-subtitle">¡Demuestra tus reflejos en este clásico juego retro mejorado!</p>
+        <div class="game-section">
+            <div class="game-container">
+                <div class="game-info">
+                    <h3>¡Esquiva los obstáculos el mayor tiempo posible!</h3>
+                    <p>Presiona ESPACIO o toca la pantalla para saltar y comenzar. ¡La velocidad es constante!</p>
+                </div>
+                <canvas id="gameCanvas" width="800" height="400"></canvas>
+                <div class="game-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="currentScore">0</div>
+                        <div class="stat-label">Puntuación Actual</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="highScore">0</div>
+                        <div class="stat-label">Récord Personal</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="obstacles">0</div>
+                        <div class="stat-label">Obstáculos Superados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section fade-in">
+        <h2>Contacto</h2>
+        <p class="section-subtitle">¿Interesado en colaborar? ¡Conectemos!</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i>👤</i>
+                <span><strong>Jhonatan Alejandro Betancourt Arbelaez</strong></span>
+            </div>
+            <div class="contact-item">
+                <i>📱</i>
+                <a href="tel:+573233368210">+57 323 336 8210</a>
+            </div>
+            <div class="contact-item">
+                <i>📧</i>
+                <a href="mailto:betancourtarbelaezj228@gmail.com">betancourtarbelaezj228@gmail.com</a>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">© 2024 SpaceOwlDigital - Jhonatan Alejandro Betancourt</p>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Hecho con 💜 en Colombia</p>
+    </footer>
+
+    <script>
+        // Create background stars
+        function createBackgroundStars() {
+            const starsContainer = document.getElementById('stars-container');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                // Different colors for stars
+                const colors = ['#ffffff', '#667eea', '#764ba2', '#06b6d4', '#f093fb'];
+                star.style.background = colors[Math.floor(Math.random() * colors.length)];
+                star.style.boxShadow = `0 0 ${size * 2}px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        createBackgroundStars();
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('navMenu').classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ===== INFINITE RUNNER GAME =====
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Game State
+        let gameRunning = false;
+        let gamePaused = false;
+        let score = 0;
+        let highScore = localStorage.getItem('cyberRunnerHighScore') || 0;
+        let obstaclesPassed = 0;
+        let gameSpeed = 4;
+        let baseSpeed = 4;
+        let speedMultiplier = 1;
+        let animationId;
+
+        // Player
+        const player = {
+            x: 100,
+            y: 0,
+            width: 32,
+            height: 32,
+            velocityY: 0,
+            jumping: false,
+            grounded: true,
+            jumpPower: -15,
+            gravity: 0.8,
+            color: '#06b6d4'
+        };
+
+        // Ground
+        const ground = {
+            y: canvas.height - 60,
+            height: 60,
+            color: '#1a1f3a',
+            lineColor: '#667eea'
+        };
+
+        // Obstacles
+        let obstacles = [];
+        const obstacleSettings = {
+            minGap: 150,
+            maxGap: 300,
+            minWidth: 20,
+            maxWidth: 40,
+            minHeight: 30,
+            maxHeight: 60,
+            color: '#f093fb'
+        };
+
+        // Particles for effects
+        let particles = [];
+
+        // Background stars
+        let stars = [];
+        for (let i = 0; i < 250; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 3 + 0.5,
+                speed: Math.random() * 1.5 + 0.5
+            });
+        }
+
+        // Initialize player position
+        player.y = ground.y - player.height;
+
+        // Draw Functions
+        function drawBackground() {
+            // Sky gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#0a0e27');
+            gradient.addColorStop(1, '#1a1f3a');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Stars
+            stars.forEach(star => {
+                ctx.fillStyle = `rgba(102, 126, 234, ${star.size / 3})`;
+                ctx.fillRect(star.x, star.y, star.size, star.size);
+            });
+        }
+
+        function updateStars() {
+            stars.forEach(star => {
+                star.x -= star.speed * speedMultiplier;
+                if (star.x < 0) {
+                    star.x = canvas.width;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+        }
+
+        function drawGround() {
+            // Main ground
+            ctx.fillStyle = ground.color;
+            ctx.fillRect(0, ground.y, canvas.width, ground.height);
+
+            // Ground pattern
+            ctx.strokeStyle = ground.lineColor;
+            ctx.lineWidth = 3;
+            for (let i = 0; i < canvas.width; i += 40) {
+                const offset = (Date.now() / 20) % 40;
+                ctx.beginPath();
+                ctx.moveTo(i - offset, ground.y);
+                ctx.lineTo(i + 20 - offset, ground.y + 20);
+                ctx.stroke();
+            }
+
+            // Glow effect on ground
+            const glowGradient = ctx.createLinearGradient(0, ground.y - 10, 0, ground.y);
+            glowGradient.addColorStop(0, 'rgba(102, 126, 234, 0.3)');
+            glowGradient.addColorStop(1, 'rgba(102, 126, 234, 0)');
+            ctx.fillStyle = glowGradient;
+            ctx.fillRect(0, ground.y - 10, canvas.width, 10);
+        }
+
+        function drawPlayer() {
+            // Player shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+            ctx.fillRect(player.x + 5, ground.y - 2, player.width - 10, 4);
+
+            // Player body with glow
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = player.color;
+            ctx.fillStyle = player.color;
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            ctx.shadowBlur = 0;
+
+            // Player details
+            ctx.fillStyle = '#ffffff';
+            // Eyes
+            ctx.fillRect(player.x + 8, player.y + 10, 6, 6);
+            ctx.fillRect(player.x + 18, player.y + 10, 6, 6);
+            // Mouth
+            ctx.fillRect(player.x + 10, player.y + 22, 12, 3);
+
+            // Thruster effect when jumping
+            if (!player.grounded) {
+                ctx.fillStyle = 'rgba(240, 147, 251, 0.6)';
+                ctx.fillRect(player.x + 10, player.y + player.height, 12, 8);
+                ctx.fillStyle = 'rgba(245, 87, 108, 0.4)';
+                ctx.fillRect(player.x + 12, player.y + player.height + 5, 8, 6);
+            }
+        }
+
+        function drawObstacles() {
+            obstacles.forEach(obstacle => {
+                // Obstacle glow
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = obstacleSettings.color;
+                
+                // Main obstacle
+                ctx.fillStyle = obstacleSettings.color;
+                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+                
+                // Obstacle details
+                ctx.fillStyle = 'rgba(245, 87, 108, 0.5)';
+                ctx.fillRect(obstacle.x + 5, obstacle.y + 5, obstacle.width - 10, obstacle.height - 10);
+                
+                ctx.shadowBlur = 0;
+
+                // Warning indicator when close
+                if (obstacle.x - player.x < 200 && obstacle.x > player.x) {
+                    ctx.strokeStyle = 'rgba(239, 68, 68, 0.5)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(obstacle.x - 5, obstacle.y - 5, obstacle.width + 10, obstacle.height + 10);
+                }
+            });
+        }
+
+        function drawParticles() {
+            particles.forEach((particle, index) => {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                particle.life--;
+                particle.size *= 0.95;
+
+                if (particle.life <= 0 || particle.size < 0.5) {
+                    particles.splice(index, 1);
+                    return;
+                }
+
+                ctx.fillStyle = `rgba(${particle.color}, ${particle.life / 20})`;
+                ctx.fillRect(particle.x, particle.y, particle.size, particle.size);
+            });
+        }
+
+        function createParticles(x, y, color, count = 10) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    size: Math.random() * 4 + 2,
+                    life: 20,
+                    color: color
+                });
+            }
+        }
+
+        function drawUI() {
+            // Score
+            ctx.font = 'bold 24px "Courier New"';
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = '#667eea';
+            ctx.fillText(`SCORE: ${score}`, 20, 40);
+            ctx.shadowBlur = 0;
+
+            // Pause indicator
+            if (gamePaused) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.font = 'bold 48px "Courier New"';
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.fillText('PAUSED', canvas.width / 2, canvas.height / 2);
+                ctx.font = 'bold 20px "Courier New"';
+                ctx.fillText('Presiona ESPACIO o TOCA para continuar', canvas.width / 2, canvas.height / 2 + 40);
+                ctx.textAlign = 'left';
+            }
+        }
+
+        // Update Functions
+        function updatePlayer() {
+            if (!player.grounded) {
+                player.velocityY += player.gravity;
+                player.y += player.velocityY;
+
+                // Landing
+                if (player.y >= ground.y - player.height) {
+                    player.y = ground.y - player.height;
+                    player.velocityY = 0;
+                    player.grounded = true;
+                    player.jumping = false;
+                    createParticles(player.x + player.width / 2, player.y + player.height, '6, 182, 212', 15);
+                }
+            }
+        }
+
+        function updateObstacles() {
+            // Move obstacles
+            obstacles.forEach((obstacle, index) => {
+                obstacle.x -= gameSpeed;
+
+                // Remove off-screen obstacles
+                if (obstacle.x + obstacle.width < 0) {
+                    obstacles.splice(index, 1);
+                    score += 10;
+                    obstaclesPassed++;
+                    updateStats();
+                    createParticles(50, ground.y - 50, '16, 185, 129', 20);
+                }
+
+                // Collision detection
+                if (checkCollision(player, obstacle)) {
+                    gameOver();
+                }
+            });
+
+            // Spawn new obstacles
+            if (obstacles.length === 0 || obstacles[obstacles.length - 1].x < canvas.width - 200) {
+                spawnObstacle();
+            }
+        }
+
+        function spawnObstacle() {
+            const width = Math.random() * (obstacleSettings.maxWidth - obstacleSettings.minWidth) + obstacleSettings.minWidth;
+            const height = Math.random() * (obstacleSettings.maxHeight - obstacleSettings.minHeight) + obstacleSettings.minHeight;
+            
+            obstacles.push({
+                x: canvas.width,
+                y: ground.y - height,
+                width: width,
+                height: height
+            });
+        }
+
+        function checkCollision(rect1, rect2) {
+            return rect1.x < rect2.x + rect2.width &&
+                   rect1.x + rect1.width > rect2.x &&
+                   rect1.y < rect2.y + rect2.height &&
+                   rect1.y + rect1.height > rect2.y;
+        }
+
+        function updateStats() {
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('obstacles').textContent = obstaclesPassed;
+        }
+
+        // Game Loop
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            if (!gamePaused) {
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Update
+                updateStars();
+                updatePlayer();
+                updateObstacles();
+
+                // Draw
+                drawBackground();
+                drawGround();
+                drawObstacles();
+                drawPlayer();
+                drawParticles();
+            }
+            
+            drawUI();
+
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        // Game Controls
+        function jump() {
+            // Si el juego no ha empezado, iniciarlo
+            if (!gameRunning) {
+                startGame();
+            }
+            
+            if (player.grounded && gameRunning && !gamePaused) {
+                player.velocityY = player.jumpPower;
+                player.jumping = true;
+                player.grounded = false;
+                createParticles(player.x + player.width / 2, player.y + player.height, '6, 182, 212', 10);
+            }
+        }
+
+        function startGame() {
+            if (!gameRunning) {
+                // Start new game
+                gameRunning = true;
+                gamePaused = false;
+                score = 0;
+                obstaclesPassed = 0;
+                gameSpeed = baseSpeed;
+                speedMultiplier = 1;
+                obstacles = [];
+                particles = [];
+                player.y = ground.y - player.height;
+                player.velocityY = 0;
+                player.grounded = true;
+                player.jumping = false;
+                
+                updateStats();
+                gameLoop();
+            } else if (gamePaused) {
+                // Resume game
+                gamePaused = false;
+            }
+        }
+
+        function pauseGame() {
+            if (gameRunning) {
+                gamePaused = !gamePaused;
+            }
+        }
+
+        function gameOver() {
+            gameRunning = false;
+            cancelAnimationFrame(animationId);
+
+            // Update high score
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('cyberRunnerHighScore', highScore);
+                document.getElementById('highScore').textContent = highScore;
+                
+                // Celebration particles
+                for (let i = 0; i < 100; i++) {
+                    createParticles(
+                        Math.random() * canvas.width,
+                        Math.random() * canvas.height,
+                        '16, 185, 129',
+                        1
+                    );
+                }
+            }
+
+            // Draw game over screen
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = 'bold 56px "Courier New"';
+            ctx.fillStyle = '#f093fb';
+            ctx.textAlign = 'center';
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = '#f093fb';
+            ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 40);
+
+            ctx.font = 'bold 28px "Courier New"';
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowBlur = 10;
+            ctx.fillText(`Puntuación: ${score}`, canvas.width / 2, canvas.height / 2 + 20);
+            ctx.fillText(`Récord: ${highScore}`, canvas.width / 2, canvas.height / 2 + 60);
+
+            if (score === highScore && score > 0) {
+                ctx.fillStyle = '#10b981';
+                ctx.fillText('¡NUEVO RÉCORD!', canvas.width / 2, canvas.height / 2 + 100);
+            }
+
+            ctx.font = 'bold 20px "Courier New"';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('Presiona ESPACIO o TOCA para jugar de nuevo', canvas.width / 2, canvas.height / 2 + 140);
+            
+            ctx.textAlign = 'left';
+            ctx.shadowBlur = 0;
+        }
+
+        // Event Listeners
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (!gameRunning) {
+                    startGame();
+                } else {
+                    jump();
+                }
+            }
+        });
+
+        canvas.addEventListener('click', (e) => {
+            if (!gameRunning) {
+                startGame();
+            } else {
+                jump();
+            }
+        });
+        
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (!gameRunning) {
+                startGame();
+            } else {
+                jump();
+            }
+        });
+
+        // Initialize
+        document.getElementById('highScore').textContent = highScore;
+        updateStats();
+
+        // Draw initial state
+        ctx.fillStyle = '#0a0e27';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawGround();
+        drawPlayer();
+        
+        ctx.font = 'bold 32px "Courier New"';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText('Presiona ESPACIO o TOCA para comenzar', canvas.width / 2, canvas.height / 2);
+        ctx.textAlign = 'left';
+    </script>
+</body>
+</html>
